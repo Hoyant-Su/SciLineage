@@ -1,0 +1,44 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Secrets & environment files
+.env
+.env.*
+*.key
+*.pem
+
+# Large corpora, caches, logs & generated outputs
+data/
+results/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.jsonl
+*.csv
+
+# Paper drafts, build artifacts & external tools
+paper/
+tools/
+scripts/
+tests/
+site/
+ledger.md
+
+# Legacy prototypes & non-core configs
+chronosurvey/
+signaltree/
+configs/default.json
+configs/default.yaml
+configs/figures.json
+
+# OS / IDE files
+.DS_Store
+.vscode/
+.idea/

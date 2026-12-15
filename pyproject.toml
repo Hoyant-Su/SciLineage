@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signaltree"
+version = "0.1.0"
+description = "SignalTree: An Agentic Framework for Frontier Signal Capture and Self-Evolving Survey Trees"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+    "pydantic>=2.0.0",
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+signaltree = "signaltree.runner:main"
+
+[tool.setuptools.packages.find]
+include = ["signaltree*"]

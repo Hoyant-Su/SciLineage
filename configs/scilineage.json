@@ -1,0 +1,160 @@
+{
+  "paths": {
+    "backtest_db": "data/backtest_2021_2023.sqlite",
+    "live_db": "data/structural_graph.sqlite",
+    "backtest_report": "data/experiments/rolling_backtest_2021_2023.json",
+    "live_nucleation_report": "data/experiments/live_nucleation_2025_2026.json",
+    "insights_report": "data/experiments/scilineage_insights_results.json",
+    "visual_html_report": "results/scilineage_visual_report.html",
+    "multipool_report": "data/experiments/multipool_ecosystem_2026.json",
+    "hindsight_free_db": "data/backtest_hindsight_free.sqlite",
+    "hindsight_free_report": "data/experiments/hindsight_free_backtest.json"
+  },
+  "multipool_apis": {
+    "hf_models_url": "https://huggingface.co/api/models",
+    "hf_datasets_url": "https://huggingface.co/api/datasets",
+    "hn_search_url": "https://hn.algolia.com/api/v1/search",
+    "github_repos_url": "https://api.github.com/search/repositories",
+    "openreview_notes_url": "https://api2.openreview.net/notes",
+    "openreview_venue_invitation": "ICLR.cc/2025/Conference/-/Submission",
+    "polite_delay_sec": 1.2,
+    "github_delay_sec": 6.5,
+    "timeout_sec": 20,
+    "live_domain_queries": [
+      {"id": "DOM-15", "label": "Embodied World Models", "query": "world model policy", "hf_query": "world model", "gh_query": "world model robotics"},
+      {"id": "DOM-22", "label": "Terminal & Coding Agents", "query": "terminal agent coding", "hf_query": "coding agent", "gh_query": "terminal agent llm"},
+      {"id": "DOM-02", "label": "LLM Agent Memory", "query": "agent memory llm", "hf_query": "agent memory", "gh_query": "llm agent memory"},
+      {"id": "DOM-04", "label": "GUI & Mobile Agents", "query": "gui agent mobile", "hf_query": "gui agent", "gh_query": "gui agent computer use"},
+      {"id": "DOM-03", "label": "On-Policy Distillation", "query": "on-policy distillation", "hf_query": "distillation reasoning", "gh_query": "on-policy distillation llm"},
+      {"id": "DOM-01", "label": "Agent Skills & Tooling", "query": "agent skills tool", "hf_query": "agent tool", "gh_query": "llm agent skills"}
+    ]
+  },
+  "apis": {
+    "openalex_works_url": "https://api.openalex.org/works",
+    "user_agent": "SciLineage-Research/2.0 (mailto:research@example.org)",
+    "mailto": "research@example.org",
+    "request_timeout_sec": 30,
+    "max_retries": 4,
+    "retry_backoff_sec": 2.0,
+    "polite_delay_sec": 0.25,
+    "per_page": 200
+  },
+  "ingestion": {
+    "arxiv_source_id": "S4306400194",
+    "cs_field_id": "fields/17",
+    "min_references": 5,
+    "survey_title_regex": "\\b(survey|review|overview|taxonomy|systematic review|literature review)\\b",
+    "backtest_quarters": [
+      {"label": "2021-Q3", "start": "2021-07-01", "end": "2021-09-30", "pages": 5},
+      {"label": "2021-Q4", "start": "2021-10-01", "end": "2021-12-31", "pages": 5},
+      {"label": "2022-Q1", "start": "2022-01-01", "end": "2022-03-31", "pages": 6},
+      {"label": "2022-Q2", "start": "2022-04-01", "end": "2022-06-30", "pages": 6},
+      {"label": "2022-Q3", "start": "2022-07-01", "end": "2022-09-30", "pages": 6},
+      {"label": "2022-Q4", "start": "2022-10-01", "end": "2022-12-31", "pages": 6},
+      {"label": "2023-Q1", "start": "2023-01-01", "end": "2023-03-31", "pages": 6},
+      {"label": "2023-Q2", "start": "2023-04-01", "end": "2023-06-30", "pages": 6},
+      {"label": "2023-Q3", "start": "2023-07-01", "end": "2023-09-30", "pages": 6},
+      {"label": "2023-Q4", "start": "2023-10-01", "end": "2023-12-31", "pages": 6}
+    ],
+    "survey_ingest_years": [
+      {"year": 2021, "pages": 4},
+      {"year": 2022, "pages": 5},
+      {"year": 2023, "pages": 6},
+      {"year": 2024, "pages": 6}
+    ]
+  },
+  "nucleation": {
+    "recent_anchor_window_months": 18,
+    "min_anchor_df": 6,
+    "max_anchor_df_ratio": 0.08,
+    "min_shared_anchors": 2,
+    "min_edge_weight": 2.2,
+    "louvain_resolution": 1.4,
+    "louvain_max_iters": 25,
+    "min_cluster_size": 10,
+    "max_clusters_per_slice": 25,
+    "survey_anchor_overlap_min": 2,
+    "white_space_max_survey_cov": 0.20,
+    "eval_slices": ["2022-Q2", "2022-Q3", "2022-Q4", "2023-Q1", "2023-Q2", "2023-Q3", "2023-Q4"],
+    "stopwords": [
+      "a", "an", "the", "of", "for", "in", "on", "to", "with", "via", "and", "by",
+      "from", "using", "based", "towards", "toward", "through", "into", "over",
+      "under", "as", "at", "is", "are", "be", "can", "new", "study", "analysis",
+      "approach", "method", "methods", "framework", "system", "systems", "model",
+      "models", "learning", "deep", "neural", "network", "networks", "data",
+      "improved", "enhanced", "efficient", "novel", "robust", "adaptive",
+      "dynamic", "intelligent", "smart", "automated", "automatic", "application",
+      "applications", "review", "survey", "systematic", "comprehensive", "ai",
+      "artificial", "intelligence", "machine", "performance", "evaluation",
+      "prediction", "detection", "classification", "recognition", "optimization",
+      "algorithm", "algorithms", "multi", "high", "real", "time", "large", "pre",
+      "training", "trained", "end", "open", "source", "benchmark", "zero", "shot",
+      "via", "beyond", "understanding", "exploring", "rethinking", "improving"
+    ]
+  },
+  "backtest_evaluation": {
+    "wave_survey_threshold": 5,
+    "landmark_waves": [
+      {
+        "id": "chain_of_thought_reasoning",
+        "label": "Chain-of-Thought & LLM Reasoning",
+        "match_regex": "chain-of-thought|chain of thought|step-by-step|reasoning|scratchpad|self-consistency|tree of thoughts",
+        "first_landmark_survey_date": "2022-12",
+        "survey_wave_date": "2023-09"
+      },
+      {
+        "id": "diffusion_generation",
+        "label": "Diffusion & Text-to-Image Generation",
+        "match_regex": "diffusion|score-based|denoising|text-to-image|latent diffusion|classifier-free",
+        "first_landmark_survey_date": "2022-09",
+        "survey_wave_date": "2023-03"
+      },
+      {
+        "id": "llm_agents",
+        "label": "LLM-Based Autonomous Agents & Tool Use",
+        "match_regex": "autonomous agent|tool|react|planning|webgpt|voyager|agentic|toolformer|code generation",
+        "first_landmark_survey_date": "2023-08",
+        "survey_wave_date": "2024-01"
+      },
+      {
+        "id": "instruction_tuning_rlhf",
+        "label": "Instruction Tuning, RLHF & Alignment",
+        "match_regex": "instruction|rlhf|human feedback|alignment|preference|dpo|instructgpt|prompt tuning|in-context",
+        "first_landmark_survey_date": "2023-03",
+        "survey_wave_date": "2023-10"
+      },
+      {
+        "id": "peft_lora_efficient_llm",
+        "label": "Parameter-Efficient Fine-Tuning & Quantization",
+        "match_regex": "lora|low-rank|parameter-efficient|adapter|quantization|pruning|compression|flashattention",
+        "first_landmark_survey_date": "2023-03",
+        "survey_wave_date": "2023-11"
+      },
+      {
+        "id": "multimodal_vlm",
+        "label": "Multimodal & Vision-Language Models",
+        "match_regex": "vision-language|multimodal|clip|visual instruction|image-text|vlm|segment anything",
+        "first_landmark_survey_date": "2023-06",
+        "survey_wave_date": "2024-01"
+      }
+    ]
+  },
+  "llm_namer": {
+    "enabled": true,
+    "model": "gemini-4-neon-low",
+    "max_anchors_in_prompt": 6,
+    "max_members_in_prompt": 8,
+    "prompt_template": "You are a senior AI Area Chair. Based ONLY on the following newly emerged research cluster (anchor papers and recent member titles), synthesize a concise, canonical academic Survey Title (3 to 7 words) and a 1-sentence scope boundary. Return strict JSON with keys 'survey_title' and 'scope'.\n\nAnchor Papers:\n{anchors}\n\nRecent Member Papers:\n{members}"
+  },
+  "lifecycle_tracker": {
+    "min_anchor_jaccard": 0.15,
+    "min_token_jaccard": 0.25,
+    "phase_thresholds": {
+      "saturated_survey_cov": 0.50,
+      "consolidating_survey_cov": 0.20,
+      "whitespace_min_accel": 1.25,
+      "whitespace_min_size": 12
+    },
+    "live_eval_slices": ["2026-Q1", "2026-Q2", "2026-Q3", "2026-Q4"]
+  }
+}
