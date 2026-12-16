@@ -30,6 +30,8 @@ scripts/
 tests/
 site/
 ledger.md
+session_logs/
+*.zip
 
 # Legacy prototypes & non-core configs
 chronosurvey/

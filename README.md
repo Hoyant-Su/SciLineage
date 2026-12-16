@@ -2,6 +2,8 @@
 
 **A Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies**
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.24627-b31b1b.svg)](https://arxiv.org/abs/2612.24627)
+
 <p align="center">
   <img src="assets/fig1_overview.png" alt="SciLineage Architectural Overview" width="100%"/>
 </p>
@@ -83,4 +85,22 @@ python -m scilineage.cli visualize --config configs/scilineage.json
 ├── pyproject.toml
 ├── .gitignore
 └── README.md
+```
+
+---
+
+## Citation
+
+If you find this work useful in your research, please cite:
+
+```bibtex
+@misc{su2026scilineagestructuralframeworksurvey,
+      title={SCILINEAGE, a Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies}, 
+      author={Haoyang Su},
+      year={2026},
+      eprint={2612.24627},
+      archivePrefix={arXiv},
+      primaryClass={cs.AI},
+      url={https://arxiv.org/abs/2612.24627}, 
+}
 ```
