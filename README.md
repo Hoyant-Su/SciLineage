@@ -3,6 +3,7 @@
 **A Structural Framework for Survey Timing Audit, White Space Prediction, and Living Domain Genealogies**
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.24627-b31b1b.svg)](https://arxiv.org/abs/2612.24627)
+[![Project Page](https://img.shields.io/badge/Project%20Page-SciLineage-2563eb.svg)](https://hoyant-su.github.io/scilineage-demo/)
 
 <p align="center">
   <img src="assets/fig1_overview.png" alt="SciLineage Architectural Overview" width="100%"/>
